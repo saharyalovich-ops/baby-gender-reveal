@@ -1,0 +1,23 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בן או בת? — מסך ראשי</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap tv"><div class="card">
+<div style="font-size:4rem">👶🎈</div>
+<h1 id="title">בן או בת?</h1>
+<p class="sub" style="font-size:1.5rem">סרקו את הקוד או היכנסו לקישור והצביעו! קוד החדר: <b id="roomCode" style="direction:ltr;display:inline-block"></b></p>
+<p><img id="qr" class="qr" alt="QR להצבעה"></p>
+<div id="bars"></div>
+<p id="waiting" class="sub" style="font-size:1.4rem">ממתינים לניחושים… 👀</p>
+</div></div>
+<div id="revealOverlay"></div><canvas id="confetti"></canvas>
+<script src="/common.js"></script><script>
+balloons();$('#bars').innerHTML=barsHtml;
+const code=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
+if(!code){document.querySelector('.card').innerHTML='<h1>חסר קוד חדר</h1><p class="sub">פתחו את המסך מהקישור בעמוד האדמין.</p>';}
+else{
+  $('#roomCode').textContent=code;
+  const guest=`${location.origin}/?room=${code}`;
+  $('#qr').src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(guest);
+  listen(code,s=>{$('#waiting').style.display=s.total?'none':'block';
+    if(s.status==='closed'){$('#waiting').style.display='block';$('#waiting').textContent='ההצבעה נסגרה… עוד רגע החשיפה! ✨';}});
+}
+</script></body></html>

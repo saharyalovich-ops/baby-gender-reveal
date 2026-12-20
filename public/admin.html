@@ -1,0 +1,72 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אדמין — חשיפת מין היילוד</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap"><div class="card">
+<div style="font-size:3rem">🎉👶🎈</div>
+<h1>הכנת החשיפה</h1>
+<div id="setup">
+ <p class="sub">בחרו מראש את מין היילוד. הבחירה נשמרת בשרת בלבד ואינה נשלחת לאורחים עד רגע החשיפה.</p>
+ <input id="eventTitle" placeholder="כותרת האירוע (למשל: החשיפה של נטה ויוסי)" maxlength="60" style="margin-bottom:14px">
+ <div class="choices">
+  <button class="choice boy" data-gender="boy"><small>💙</small>בן</button>
+  <button class="choice girl" data-gender="girl"><small>💗</small>בת</button>
+ </div>
+ <p id="msg" class="msg"></p>
+</div>
+<div id="panel" style="display:none">
+ <h2 id="title"></h2>
+ <p class="sub">קוד החדר לאורחים:</p><div id="roomCode" class="code"></div>
+ <p><img id="qr" class="qr" alt="QR להצבעה"></p>
+ <p class="sub">קישור לאורחים: <a id="guestLink" target="_blank"></a></p>
+ <p class="sub">מסך טלוויזיה: <a id="tvLink" target="_blank"></a></p>
+ <div id="bars"></div>
+ <div style="margin-top:26px">
+  <button id="closeBtn" class="btn secondary">סגירת הצבעה</button>
+  <button id="openBtn" class="btn secondary" style="display:none">פתיחת הצבעה</button>
+  <button id="resetBtn" class="btn secondary">איפוס</button>
+ </div>
+ <div style="margin-top:22px"><button id="revealBtn" class="btn reveal">✨ חשיפת המין ✨</button></div>
+ <p id="msg2" class="msg"></p>
+</div>
+</div></div>
+<div id="revealOverlay"></div><canvas id="confetti"></canvas>
+<script src="/common.js"></script><script>
+balloons();$('#bars').innerHTML=barsHtml;
+let code=sessionStorage.getItem('roomCode'),token=sessionStorage.getItem('adminToken');
+async function create(gender){
+  const r=await fetch('/api/rooms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:$('#eventTitle').value,gender})});
+  const d=await r.json();
+  if(!r.ok){$('#msg').textContent=d.error;return;}
+  code=d.code;token=d.adminToken;
+  sessionStorage.setItem('roomCode',code);sessionStorage.setItem('adminToken',token);
+  showPanel(d.state);
+}
+function showPanel(state){
+  $('#setup').style.display='none';$('#panel').style.display='block';
+  $('#roomCode').textContent=code;
+  const guest=`${location.origin}/?room=${code}`,tv=`${location.origin}/tv?room=${code}`;
+  $('#guestLink').href=guest;$('#guestLink').textContent=guest;
+  $('#tvLink').href=tv;$('#tvLink').textContent=tv;
+  $('#qr').src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(guest);
+  renderBars(state);
+  listen(code,s=>{
+    $('#closeBtn').style.display=s.status==='voting'?'':'none';
+    $('#openBtn').style.display=s.status==='closed'?'':'none';
+  });
+}
+async function act(action,confirmText){
+  if(confirmText&&!confirm(confirmText))return;
+  const r=await fetch(`/api/rooms/${code}/${action}`,{method:'POST',headers:{'x-admin-token':token}});
+  const d=await r.json();
+  if(!r.ok){$('#msg2').textContent=d.error;return;}
+  renderBars(d.state);maybeReveal(d.state);
+}
+document.querySelectorAll('[data-gender]').forEach(b=>b.onclick=()=>{
+  if(confirm(`בחרתם: ${b.dataset.gender==='boy'?'בן 💙':'בת 💗'}. ליצור את החדר?`))create(b.dataset.gender);
+});
+$('#revealBtn').onclick=()=>act('reveal','מוכנים? החשיפה תופיע מיד בכל המסכים!');
+$('#closeBtn').onclick=()=>act('close');
+$('#openBtn').onclick=()=>act('open');
+$('#resetBtn').onclick=()=>act('reset','לאפס את כל ההצבעות?');
+// Resume an existing room after refresh (same browser tab/session)
+if(code&&token){fetch(`/api/rooms/${code}/state`).then(r=>r.ok?r.json():null).then(s=>{if(s)showPanel(s);});}
+</script></body></html>

@@ -1,0 +1,43 @@
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;direction:rtl;color:#2b2440;background:linear-gradient(135deg,#dbeafe 0%,#fdf2f8 55%,#fce7f3 100%);overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 48px;position:relative;z-index:2}
+.wrap.tv{max-width:1400px;padding:36px 40px}
+.card{background:rgba(255,255,255,.86);backdrop-filter:blur(8px);border-radius:28px;padding:30px;box-shadow:0 20px 60px rgba(90,60,140,.18);text-align:center}
+h1{font-size:clamp(2rem,6vw,3.6rem);margin:.1em 0}.sub{color:#6b6486;font-size:1.15rem}
+input{width:100%;font-size:1.25rem;padding:16px 18px;border:2px solid #ddd6fe;border-radius:16px;text-align:center;outline:none;background:#fff}
+input:focus{border-color:#a78bfa}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.choice{border:0;border-radius:24px;padding:28px 10px;font-size:clamp(1.5rem,5vw,2.4rem);font-weight:800;cursor:pointer;color:#fff;transition:transform .15s,box-shadow .15s}
+.choice small{display:block;font-size:3rem;margin-bottom:6px}
+.choice.boy{background:linear-gradient(160deg,#38bdf8,#2563eb);box-shadow:0 14px 30px rgba(37,99,235,.35)}
+.choice.girl{background:linear-gradient(160deg,#f9a8d4,#db2777);box-shadow:0 14px 30px rgba(219,39,119,.35)}
+.choice:hover{transform:translateY(-3px) scale(1.02)}
+.choice.selected{outline:5px solid #2b2440;transform:scale(1.04)}
+.btn{border:0;border-radius:16px;padding:15px 26px;font-size:1.1rem;font-weight:700;cursor:pointer;background:#7c3aed;color:#fff;margin:6px}
+.btn.secondary{background:#e9e4fb;color:#4c1d95}.btn.danger{background:#111827}
+.btn.reveal{background:linear-gradient(90deg,#2563eb,#db2777);font-size:1.5rem;padding:20px 44px;border-radius:999px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.bars{margin:26px 0;text-align:right}
+.bar-row{display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:14px;margin:16px 0;font-size:clamp(1.2rem,3vw,2rem);font-weight:800}
+.track{height:clamp(34px,6vw,58px);background:#eee9fb;border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;transition:width .8s cubic-bezier(.2,.9,.2,1)}
+.fill.boy{background:linear-gradient(90deg,#38bdf8,#2563eb)}.fill.girl{background:linear-gradient(90deg,#f9a8d4,#db2777)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.chip{padding:8px 16px;border-radius:999px;color:#fff;font-weight:700;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.chip.boy{background:#2563eb}.chip.girl{background:#db2777}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.code{font-size:clamp(2.4rem,8vw,4.5rem);font-weight:900;letter-spacing:.18em;direction:ltr}
+.balloon{position:fixed;bottom:-140px;width:64px;height:80px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;opacity:.55;z-index:1;animation:rise linear infinite;pointer-events:none}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:70px;background:rgba(80,70,110,.4)}
+@keyframes rise{to{transform:translateY(-125vh) rotate(8deg)}}
+#revealOverlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;text-align:center;color:#fff}
+#revealOverlay.show{display:flex}
+#revealOverlay.boy{background:radial-gradient(circle at 50% 35%,#7dd3fc,#2563eb 70%)}
+#revealOverlay.girl{background:radial-gradient(circle at 50% 35%,#fbcfe8,#db2777 70%)}
+#revealOverlay .big{font-size:clamp(3.5rem,14vw,10rem);font-weight:900;text-shadow:0 10px 40px rgba(0,0,0,.25);animation:zoom 1s cubic-bezier(.2,1.4,.3,1)}
+#revealOverlay .emoji{font-size:clamp(4rem,12vw,8rem)}
+@keyframes zoom{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+canvas#confetti{position:fixed;inset:0;z-index:60;pointer-events:none}
+.msg{min-height:1.6em;color:#b91c1c;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid,.choices{grid-template-columns:1fr}.bar-row{grid-template-columns:80px 1fr 70px}}
+a{color:#6d28d9;font-weight:700}.qr{width:220px;height:220px;background:#fff;padding:10px;border-radius:18px}

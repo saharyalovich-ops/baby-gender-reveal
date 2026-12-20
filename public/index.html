@@ -1,0 +1,48 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מה אתם מנחשים? בן או בת?</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap"><div class="card">
+<div style="font-size:3.4rem">👶🎈</div>
+<h1 id="title">בן או בת?</h1>
+<p class="sub">הכניסו שם ובחרו את הניחוש שלכם</p>
+<div id="joinBox">
+ <input id="code" placeholder="קוד החדר (למשל AB3K9)" maxlength="5" style="direction:ltr;text-transform:uppercase;margin-bottom:12px">
+ <input id="name" placeholder="השם שלכם" maxlength="30">
+ <div class="choices">
+  <button class="choice boy" data-choice="boy"><small>💙</small>בן</button>
+  <button class="choice girl" data-choice="girl"><small>💗</small>בת</button>
+ </div>
+ <p id="msg" class="msg"></p>
+</div>
+<div id="liveBox" style="display:none">
+ <h2 id="thanks"></h2>
+ <p class="sub">הניחוש נקלט! אפשר לשנות בחירה עד סגירת ההצבעה.</p>
+ <div class="choices">
+  <button class="choice boy" data-choice="boy"><small>💙</small>בן</button>
+  <button class="choice girl" data-choice="girl"><small>💗</small>בת</button>
+ </div>
+ <div id="bars"></div>
+</div>
+</div></div>
+<div id="revealOverlay"></div><canvas id="confetti"></canvas>
+<script src="/common.js"></script><script>
+balloons();
+$('#bars').innerHTML=barsHtml;
+const params=new URLSearchParams(location.search);
+if(params.get('room'))$('#code').value=params.get('room').toUpperCase();
+let voterId=localStorage.getItem('voterId')||crypto.randomUUID();
+localStorage.setItem('voterId',voterId);
+let listening=false;
+async function vote(choice){
+  const code=$('#code').value.trim().toUpperCase(), name=$('#name').value.trim();
+  if(!code||!name){$('#msg').textContent='יש להזין קוד חדר ושם';return;}
+  const r=await fetch(`/api/rooms/${code}/vote`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,choice,voterId})});
+  const d=await r.json();
+  if(!r.ok){$('#msg').textContent=d.error||'שגיאה';return;}
+  $('#joinBox').style.display='none';$('#liveBox').style.display='block';
+  $('#thanks').textContent=`תודה, ${name}! ניחשת ${choice==='boy'?'בן 💙':'בת 💗'}`;
+  document.querySelectorAll('#liveBox .choice').forEach(b=>b.classList.toggle('selected',b.dataset.choice===choice));
+  renderBars(d.state);
+  if(!listening){listening=true;listen(code);}
+}
+document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>vote(b.dataset.choice));
+</script></body></html>
