@@ -37,6 +37,7 @@
     <p class="tv-sub">הצביעו מהטלפון! קוד החדר: <b id="roomCode"></b></p>
     <div id="bars"></div>
     <p id="waiting" class="tv-waiting">ממתינים לניחושים… 👀</p>
+    <button id="revealBtn" class="btn reveal tv-reveal">✨ חשיפת המין ✨</button>
   </div>
 
   <!-- ציור צד שמאל: כחול -->
@@ -64,16 +65,27 @@
     </svg>
   </div>
 </div>
-<button id="soundBtn" class="btn" style="position:fixed;bottom:18px;inset-inline-start:18px;z-index:40">🔇 הפעלת מוזיקת רקע</button>
 <div id="revealOverlay"></div><canvas id="confetti"></canvas>
 <script src="/common.js"></script><script>
 balloons();$('#bars').innerHTML=barsHtml;
-let soundOn=false;$('#soundBtn').onclick=()=>{soundOn=!soundOn;if(soundOn){startLullaby();$('#soundBtn').textContent='🎵 שיר ערש מתנגן — לכיבוי לחצו';}else{stopLullaby();$('#soundBtn').textContent='🔇 הפעלת מוזיקת רקע';}};
-const code=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
+// מוזיקת רקע בלי כפתור: מנסים מיד, ואם הדפדפן חוסם — מתחילה במגע/לחיצה הראשונה על המסך
+try{startLullaby();}catch(e){}
+['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{try{ensureAudio();if(!lullabyOn&&!revealedShown)startLullaby();}catch(e){}},{passive:true}));
+const params=new URLSearchParams(location.search);const code=(params.get('room')||'').toUpperCase();const token=params.get('token')||'';
 if(!code){document.querySelector('.tv-center').innerHTML='<h1>חסר קוד חדר</h1><p class="tv-sub">פתחו את המסך מהקישור בעמוד האדמין.</p>';}
 else{
   $('#roomCode').textContent=code;
+  if(!token)$('#revealBtn').style.display='none';
+  $('#revealBtn').onclick=async()=>{
+    if(!confirm('מוכנים? החשיפה תופיע מיד בכל המסכים!'))return;
+    try{ensureAudio();}catch(e){}
+    const r=await fetch(`/api/rooms/${code}/reveal`,{method:'POST',headers:{'x-admin-token':token}});
+    const d=await r.json();
+    if(!r.ok){alert(d.error||'שגיאה');return;}
+    maybeReveal(d.state);
+  };
   listen(code,s=>{$('#waiting').style.display=s.total?'none':'block';
+    if(s.status==='revealed')$('#revealBtn').style.display='none';
     if(s.status==='closed'){$('#waiting').style.display='block';$('#waiting').textContent='ההצבעה נסגרה… עוד רגע החשיפה! ✨';}});
 }
 </script></body></html>

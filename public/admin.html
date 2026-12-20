@@ -24,7 +24,7 @@
   <button id="openBtn" class="btn secondary" style="display:none">פתיחת הצבעה</button>
   <button id="resetBtn" class="btn secondary">איפוס</button>
  </div>
- <div style="margin-top:22px"><button id="revealBtn" class="btn reveal">✨ חשיפת המין ✨</button></div>
+ <p class="sub">כפתור החשיפה נמצא במסך הטלוויזיה ✨</p>
  <p id="msg2" class="msg"></p>
 </div>
 </div></div>
@@ -43,7 +43,7 @@ async function create(gender){
 function showPanel(state){
   $('#setup').style.display='none';$('#panel').style.display='block';
   $('#roomCode').textContent=code;
-  const guest=`${location.origin}/?room=${code}`,tv=`${location.origin}/tv?room=${code}`;
+  const guest=`${location.origin}/?room=${code}`,tv=`${location.origin}/tv?room=${code}&token=${token}`;
   $('#guestLink').href=guest;$('#guestLink').textContent=guest;
   $('#tvLink').href=tv;$('#tvLink').textContent=tv;
   $('#qr').src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(guest);
@@ -63,7 +63,6 @@ async function act(action,confirmText){
 document.querySelectorAll('[data-gender]').forEach(b=>b.onclick=()=>{
   if(confirm(`בחרתם: ${b.dataset.gender==='boy'?'בן 💙':'בת 💗'}. ליצור את החדר?`))create(b.dataset.gender);
 });
-$('#revealBtn').onclick=()=>act('reveal','מוכנים? החשיפה תופיע מיד בכל המסכים!');
 $('#closeBtn').onclick=()=>act('close');
 $('#openBtn').onclick=()=>act('open');
 $('#resetBtn').onclick=()=>act('reset','לאפס את כל ההצבעות?');

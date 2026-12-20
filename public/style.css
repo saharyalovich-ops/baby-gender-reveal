@@ -71,3 +71,36 @@ body.tv-page{overflow:hidden}
   .tv-art .scene{height:16dvh}
   .tv-center .bar-row{grid-template-columns:20vw 1fr 24vw}
 }
+.tv-reveal{font-size:min(4.5vh,3vw);padding:1.6vh 3.5vw;margin-top:1vh}
+.tv-center .chips{overflow-y:auto;scrollbar-width:none}
+.tv-center .chips::-webkit-scrollbar{display:none}
+/* טלפון לרוחב: הכול נכנס במסך, כולל מי הצביע מה */
+@media (orientation:landscape) and (max-height:540px){
+  .wrap{padding:8px 14px}
+  .card{padding:12px 20px;border-radius:20px}
+  .card>div:first-child{font-size:1.6rem!important}
+  h1{font-size:1.7rem}h2{font-size:1.25rem;margin:.2em 0}
+  .sub{font-size:.95rem;margin:.25em 0}
+  input{padding:9px 12px;font-size:1.05rem}
+  .choices{gap:10px;margin-top:10px}
+  .choice{padding:12px 8px;font-size:1.4rem;border-radius:18px}
+  .choice small{font-size:1.6rem;margin-bottom:2px}
+  .bars{margin:8px 0}
+  .bar-row{margin:6px 0;font-size:1.05rem;grid-template-columns:70px 1fr 64px}
+  .track{height:22px}
+  .chips{gap:6px;margin-top:8px;max-height:24dvh;overflow-y:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{padding:4px 10px;font-size:.9rem}
+  .btn{padding:10px 18px}
+  /* מסך טלוויזיה על טלפון לרוחב */
+  .tv-baby{font-size:8vh}
+  .tv-center h1{font-size:7.5vh}
+  .tv-sub{font-size:3.6vh}
+  .tv-center .bar-row{margin:1.2vh 0;font-size:4.6vh}
+  .tv-center .track{height:6vh}
+  .tv-center .sub{font-size:3.2vh}
+  .tv-center .chips{max-height:26dvh}
+  .tv-center .chip{font-size:2.8vh}
+  .tv-waiting{font-size:3.6vh;margin:.2em 0}
+  .tv-reveal{font-size:4vh;padding:1.2vh 3vw}
+}
