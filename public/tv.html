@@ -64,9 +64,11 @@
     </svg>
   </div>
 </div>
+<button id="soundBtn" class="btn" style="position:fixed;bottom:18px;inset-inline-start:18px;z-index:40">🔇 הפעלת מוזיקת רקע</button>
 <div id="revealOverlay"></div><canvas id="confetti"></canvas>
 <script src="/common.js"></script><script>
 balloons();$('#bars').innerHTML=barsHtml;
+let soundOn=false;$('#soundBtn').onclick=()=>{soundOn=!soundOn;if(soundOn){startLullaby();$('#soundBtn').textContent='🎵 שיר ערש מתנגן — לכיבוי לחצו';}else{stopLullaby();$('#soundBtn').textContent='🔇 הפעלת מוזיקת רקע';}};
 const code=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
 if(!code){document.querySelector('.tv-center').innerHTML='<h1>חסר קוד חדר</h1><p class="tv-sub">פתחו את המסך מהקישור בעמוד האדמין.</p>';}
 else{
