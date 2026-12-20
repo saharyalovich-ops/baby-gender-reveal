@@ -41,3 +41,33 @@ canvas#confetti{position:fixed;inset:0;z-index:60;pointer-events:none}
 .msg{min-height:1.6em;color:#b91c1c;font-weight:700}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid,.choices{grid-template-columns:1fr}.bar-row{grid-template-columns:80px 1fr 70px}}
 a{color:#6d28d9;font-weight:700}.qr{width:220px;height:220px;background:#fff;padding:10px;border-radius:18px}
+
+/* ===== מסך טלוויזיה: לרוחב, מסך מלא ===== */
+body.tv-page{overflow:hidden}
+.tv-stage{height:100dvh;width:100vw;display:grid;grid-template-columns:minmax(150px,21vw) 1fr minmax(150px,21vw);align-items:stretch;position:relative;z-index:2}
+.tv-art{display:flex;align-items:center;justify-content:center;padding:2vh 0}
+.tv-art .scene{height:96dvh;width:auto;max-width:100%}
+.tv-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2vh 2vw;min-width:0}
+.tv-baby{font-size:min(11vh,7vw);line-height:1;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2vh) rotate(3deg)}}
+.tv-center h1{font-size:min(10vh,6.5vw);margin:.05em 0}
+.tv-sub{font-size:min(4.2vh,2.6vw);color:#5b5478;margin:.2em 0 .4em}
+.tv-sub b{direction:ltr;display:inline-block;letter-spacing:.14em;color:#2b2440;background:rgba(255,255,255,.75);padding:.05em .5em;border-radius:.5em}
+.tv-waiting{font-size:min(4.5vh,2.8vw);color:#6b6486}
+.tv-center .bars{width:100%;margin:1vh 0}
+.tv-center .bar-row{grid-template-columns:9vw 1fr 11vw;font-size:min(5.5vh,3.4vw);margin:2.2vh 0}
+.tv-center .track{height:min(8vh,5vw)}
+.tv-center .sub{font-size:min(3.8vh,2.4vw)}
+.tv-center .chips{max-height:22dvh;overflow:hidden}
+.tv-center .chip{font-size:min(3.2vh,2vw);padding:.35em .9em}
+.floaty{animation:floaty 4.5s ease-in-out infinite;transform-origin:center}
+.floaty.slow{animation-duration:6.5s}.floaty.fast{animation-duration:3.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.twinkle{animation:twinkle 2.2s ease-in-out infinite}
+.twinkle.d2{animation-delay:.7s}.twinkle.d3{animation-delay:1.3s}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@media (orientation:portrait){
+  .tv-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  .tv-art .scene{height:16dvh}
+  .tv-center .bar-row{grid-template-columns:20vw 1fr 24vw}
+}

@@ -1,22 +1,76 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>בן או בת? — מסך ראשי</title><link rel="stylesheet" href="/style.css"></head><body>
-<div class="wrap tv"><div class="card">
-<div style="font-size:4rem">👶🎈</div>
-<h1 id="title">בן או בת?</h1>
-<p class="sub" style="font-size:1.5rem">סרקו את הקוד או היכנסו לקישור והצביעו! קוד החדר: <b id="roomCode" style="direction:ltr;display:inline-block"></b></p>
-<p><img id="qr" class="qr" alt="QR להצבעה"></p>
-<div id="bars"></div>
-<p id="waiting" class="sub" style="font-size:1.4rem">ממתינים לניחושים… 👀</p>
-</div></div>
+<title>בן או בת? — מסך ראשי</title><link rel="stylesheet" href="/style.css"></head>
+<body class="tv-page">
+<div class="tv-stage">
+
+  <!-- ציור צד ימין: ורוד -->
+  <div class="tv-art" aria-hidden="true">
+    <svg viewBox="0 0 300 700" class="scene">
+      <g class="floaty slow">
+        <ellipse cx="95" cy="105" rx="62" ry="78" fill="#f9a8d4"/>
+        <ellipse cx="72" cy="78" rx="20" ry="30" fill="#fbcfe8" opacity=".8"/>
+        <path d="M95 183 l-9 16 h18 z" fill="#db2777"/>
+        <path d="M95 199 q-14 42 4 78 q16 32 2 66" stroke="#db2777" stroke-width="3" fill="none"/>
+        <text x="95" y="128" text-anchor="middle" font-size="52">🎀</text>
+      </g>
+      <g class="floaty">
+        <path d="M205 300 q34-26 66 0 l14 44 -34 12 v96 q-26 16-52 0 v-96 l-34-12 z" fill="#fbcfe8" stroke="#f472b6" stroke-width="5"/>
+        <path d="M205 452 q26 18 52 0 l-4 26 q-22 12-44 0 z" fill="#f9a8d4"/>
+        <text x="231" y="405" text-anchor="middle" font-size="46">💗</text>
+      </g>
+      <g class="floaty fast">
+        <rect x="70" y="520" width="58" height="110" rx="24" fill="#fff" stroke="#f472b6" stroke-width="5"/>
+        <path d="M82 520 q17-34 34 0z" fill="#f9a8d4"/>
+        <path d="M70 575 h58 M70 600 h58" stroke="#fbcfe8" stroke-width="8"/>
+        <text x="99" y="565" text-anchor="middle" font-size="30">🍼</text>
+      </g>
+      <text x="215" y="610" font-size="44" class="twinkle">⭐</text>
+      <text x="40" y="420" font-size="36" class="twinkle d2">✨</text>
+      <text x="240" y="180" font-size="38" class="twinkle d3">💖</text>
+    </svg>
+  </div>
+
+  <!-- מרכז -->
+  <div class="tv-center">
+    <div class="tv-baby">👶</div>
+    <h1 id="title">בן או בת?</h1>
+    <p class="tv-sub">הצביעו מהטלפון! קוד החדר: <b id="roomCode"></b></p>
+    <div id="bars"></div>
+    <p id="waiting" class="tv-waiting">ממתינים לניחושים… 👀</p>
+  </div>
+
+  <!-- ציור צד שמאל: כחול -->
+  <div class="tv-art" aria-hidden="true">
+    <svg viewBox="0 0 300 700" class="scene">
+      <g class="floaty">
+        <ellipse cx="205" cy="105" rx="62" ry="78" fill="#7dd3fc"/>
+        <ellipse cx="182" cy="78" rx="20" ry="30" fill="#bae6fd" opacity=".9"/>
+        <path d="M205 183 l-9 16 h18 z" fill="#2563eb"/>
+        <path d="M205 199 q14 42-4 78 q-16 32-2 66" stroke="#2563eb" stroke-width="3" fill="none"/>
+        <text x="205" y="128" text-anchor="middle" font-size="52">🧢</text>
+      </g>
+      <g class="floaty slow">
+        <path d="M30 300 q34-26 66 0 l14 44 -34 12 v96 q-26 16-52 0 v-96 l-34-12 z" fill="#bae6fd" stroke="#38bdf8" stroke-width="5" transform="translate(35,0)"/>
+        <text x="98" y="405" text-anchor="middle" font-size="46">💙</text>
+      </g>
+      <g class="floaty fast">
+        <circle cx="205" cy="575" r="58" fill="#fff" stroke="#38bdf8" stroke-width="5"/>
+        <circle cx="205" cy="575" r="34" fill="none" stroke="#bae6fd" stroke-width="10"/>
+        <text x="205" y="592" text-anchor="middle" font-size="42">🧸</text>
+      </g>
+      <text x="45" y="610" font-size="44" class="twinkle d2">🌟</text>
+      <text x="230" y="420" font-size="36" class="twinkle">✨</text>
+      <text x="30" y="180" font-size="38" class="twinkle d3">💙</text>
+    </svg>
+  </div>
+</div>
 <div id="revealOverlay"></div><canvas id="confetti"></canvas>
 <script src="/common.js"></script><script>
 balloons();$('#bars').innerHTML=barsHtml;
 const code=(new URLSearchParams(location.search).get('room')||'').toUpperCase();
-if(!code){document.querySelector('.card').innerHTML='<h1>חסר קוד חדר</h1><p class="sub">פתחו את המסך מהקישור בעמוד האדמין.</p>';}
+if(!code){document.querySelector('.tv-center').innerHTML='<h1>חסר קוד חדר</h1><p class="tv-sub">פתחו את המסך מהקישור בעמוד האדמין.</p>';}
 else{
   $('#roomCode').textContent=code;
-  const guest=`${location.origin}/?room=${code}`;
-  $('#qr').src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(guest);
   listen(code,s=>{$('#waiting').style.display=s.total?'none':'block';
     if(s.status==='closed'){$('#waiting').style.display='block';$('#waiting').textContent='ההצבעה נסגרה… עוד רגע החשיפה! ✨';}});
 }
